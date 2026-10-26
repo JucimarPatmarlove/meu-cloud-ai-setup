@@ -1,3 +1,4 @@
+
 #!/bin/bash
 set -e
 
@@ -8,24 +9,26 @@ if ! command -v node &> /dev/null; then
   exit 1
 fi
 
+# 1. Configurar FreeLLMAPI
 bash scripts/setup-freellmapi.sh
+
+# 2. Instalar RTK
 bash scripts/setup-rtk.sh
 
+# 3. Copiar o template do settings.json (se ainda não existir)
 if [ ! -f ~/.claude/settings.json ]; then
   mkdir -p ~/.claude
   cp configs/settings.json.template ~/.claude/settings.json
   echo "⚠️  Edita ~/.claude/settings.json e coloca a tua chave real."
 fi
 
+# 4. Adicionar as linhas ao .zshrc
 if ! grep -q "ANTHROPIC_BASE_URL" ~/.zshrc; then
   cat configs/zshrc.append >> ~/.zshrc
   echo "✅ Linhas adicionadas ao .zshrc."
 fi
 
-read -p "Queres instalar as skills do Matt Pocock? (s/n) " -n 1 -r
-echo
-if [[ $REPLY =~ ^[Ss]$ ]]; then
-  npx skills@latest add mattpocock/skills
-fi
+# 5. Instalar Plugins
+bash scripts/setup-plugins.sh
 
 echo "🎉 Setup concluído! Abre um novo terminal e corre 'claude'."

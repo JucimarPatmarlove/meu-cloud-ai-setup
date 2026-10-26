@@ -13,6 +13,27 @@
     ]
   },
   "model": "sonnet",
+  "enabledPlugins": {
+    "mattpocock-skills@claude-plugins-official": true,
+    "sdd@context-engineering-kit": true,
+    "res@res": true,
+    "understand-anything@understand-anything": true,
+    "ruflo-console@ruflo": true
+  },
+  "extraKnownMarketplaces": {
+    "ruflo": {
+      "source": { "source": "github", "repo": "ruvnet/ruflo" }
+    },
+    "res": {
+      "source": { "source": "github", "repo": "alextnetto/res" }
+    },
+    "understand-anything": {
+      "source": { "source": "github", "repo": "Lum1104/Understand-Anything" }
+    },
+    "context-engineering-kit": {
+      "source": { "source": "github", "repo": "NeoLabHQ/context-engineering-kit" }
+    }
+  },
   "env": {
     "ANTHROPIC_BASE_URL": "http://127.0.0.1:3002",
     "ANTHROPIC_AUTH_TOKEN": "COLOCA_A_TUA_CHAVE_FREELLMAPI_AQUI",
