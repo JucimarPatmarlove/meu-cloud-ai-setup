@@ -1,0 +1,7 @@
+
+
+# FreeLLMAPI
+export ANTHROPIC_BASE_URL="http://127.0.0.1:3002"
+
+# Atalhos úteis
+alias rtk-gain='rtk gain'

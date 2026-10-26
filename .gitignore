@@ -1,0 +1,22 @@
+# Segredos e chaves
+*.key
+*.pem
+.env
+.env.*
+credentials.json
+*.token
+
+# Dados locais do Claude Code
+cache/
+backups/
+file-history/
+history.jsonl
+projects/
+shell-snapshots/
+paste-cache/
+plugins/
+plans/
+session-env/
+*.log
+sessions/
+transcripts/
