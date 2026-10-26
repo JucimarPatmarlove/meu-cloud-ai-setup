@@ -32,3 +32,9 @@ fi
 bash scripts/setup-plugins.sh
 
 echo "🎉 Setup concluído! Abre um novo terminal e corre 'claude'."
+
+# 6. Copiar templates de regras e hooks (para o projeto atual)
+if [ -d "templates/.claude" ]; then
+  cp -r templates/.claude ~/.claude-templates 2>/dev/null || true
+  echo "✅ Templates sênior guardados em ~/.claude-templates"
+fi
