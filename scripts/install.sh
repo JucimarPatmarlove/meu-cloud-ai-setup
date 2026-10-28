@@ -31,6 +31,10 @@ fi
 # 5. Instalar Plugins
 bash scripts/setup-plugins.sh
 
+# 6. Copiar regras globais (TDD + Token Economy) para ~/.claude/CLAUDE.md
+cp configs/CLAUDE.md ~/.claude/CLAUDE.md
+echo "✅ Regras globais copiadas para ~/.claude/CLAUDE.md"
+
 echo "🎉 Setup concluído! Abre um novo terminal e corre 'claude'."
 
 # 6. Copiar templates de regras e hooks (para o projeto atual)
