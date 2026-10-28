@@ -27,6 +27,8 @@ Setup reprodutível para o meu ambiente de IA (Claude Code + FreeLLMAPI + RTK + 
 - FreeLLMAPI: Gateway local que agrega modelos gratuitos.
 - RTK: Hook que comprime comandos Bash para poupar tokens.
 - Skills do Matt Pocock: Instaladas via npx skills (TDD, Prototype, Grilling, Code Review, PR).
+- **Ponytail**: Reduz o código gerado e os tokens de saída.
+- **Superpowers**: Força o fluxo de TDD e debugging.
 - CLAUDE.md global: Regras base para todas as sessões + **TDD Workflow** + **Token Economy Mode**.
 
 ## Segurança

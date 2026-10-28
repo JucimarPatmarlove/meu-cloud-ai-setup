@@ -31,6 +31,10 @@ fi
 # 5. Instalar Plugins
 bash scripts/setup-plugins.sh
 
+echo "=== A instalar plugins do Claude Code ==="
+claude plugins install ponytail || true
+claude plugins install superpowers || true
+
 # 6. Copiar regras globais (TDD + Token Economy) para ~/.claude/CLAUDE.md
 cp configs/CLAUDE.md ~/.claude/CLAUDE.md
 echo "✅ Regras globais copiadas para ~/.claude/CLAUDE.md"
