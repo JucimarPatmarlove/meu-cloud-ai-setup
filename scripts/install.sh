@@ -24,7 +24,7 @@ $SUDO dpkg-reconfigure --frontend noninteractive tzdata || true
 # 2. Instalar Node.js (se não existir)
 if ! command -v node &> /dev/null; then
   echo "📦 A instalar Node.js 20..."
-  curl -fsSL https://deb.nodesource.com/setup_20.x | $SUDO -E bash -
+  curl -fsSL https://deb.nodesource.com/setup_20.x | $SUDO bash -
   $SUDO apt-get install -y nodejs
 fi
 
