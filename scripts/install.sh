@@ -14,20 +14,26 @@ for d in "${DEPS[@]}"; do
 done
 echo "✅ Dependências OK"
 
-# 2. Configurar FreeLLMAPI
+# 2. Instalar Claude Code CLI
+if ! command -v claude &> /dev/null; then
+  echo "📦 Instalando Claude Code CLI..."
+  npm install -g @anthropic-ai/claude-code
+fi
+
+# 3. Configurar FreeLLMAPI
 bash scripts/setup-freellmapi.sh
 
-# 3. Instalar RTK
+# 4. Instalar RTK
 bash scripts/setup-rtk.sh
 
-# 4. Criar ~/.claude e copiar settings template
+# 5. Criar ~/.claude e copiar settings template
 mkdir -p ~/.claude
 if [ ! -f ~/.claude/settings.json ]; then
   cp configs/settings.json.template ~/.claude/settings.json
   echo "⚠️  Edita ~/.claude/settings.json e coloca a tua chave real do FreeLLMAPI."
 fi
 
-# 5. Adicionar variáveis ao shell
+# 6. Adicionar variáveis ao shell
 if [ -f ~/.zshrc ]; then
   if ! grep -q "ANTHROPIC_BASE_URL" ~/.zshrc; then
     cat configs/zshrc.append >> ~/.zshrc
@@ -37,25 +43,25 @@ else
   echo "ℹ️  ~/.zshrc não encontrado. Ignorando."
 fi
 
-# 6. Instalar plugins via script
+# 7. Instalar plugins via script interno
 bash scripts/setup-plugins.sh
 
-# 7. Instalar plugins do Claude Code
+# 8. Instalar plugins do Claude Code
 echo "=== Instalando plugins do Claude Code ==="
 claude plugins install ponytail || true
 claude plugins install superpowers || true
 
-# 8. Copiar regras globais
+# 9. Copiar regras globais
 cp configs/CLAUDE.md ~/.claude/CLAUDE.md
 echo "✅ Regras globais copiadas para ~/.claude/CLAUDE.md"
 
-# 9. Clonar skills de cibersegurança (opcional)
+# 10. Clonar skills de cibersegurança (opcional)
 if [ ! -d "skills-cyb" ]; then
   echo "🔐 A clonar Anthropic Cybersecurity Skills..."
   git clone https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git skills-cyb || true
 fi
 
-# 10. Copiar templates
+# 11. Copiar templates
 if [ -d "templates/.claude" ]; then
   mkdir -p ~/.claude-templates
   cp -r templates/.claude/* ~/.claude-templates/ 2>/dev/null || true

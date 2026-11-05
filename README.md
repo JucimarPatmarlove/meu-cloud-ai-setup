@@ -8,9 +8,9 @@ Setup reprodutível para o meu ambiente de IA (Claude Code + FreeLLMAPI + RTK + 
 - Git
 - (Opcional) GitHub CLI (gh)
 
-> **Windows**: Instale obrigatoriamente WSL2 com Ubuntu e execute o script dentro do WSL2. A arquitetura de plugins e skills do Claude Code não é nativa no Windows.
+> **Windows**: Instale obrigatoriamente WSL2 com Ubuntu e execute o script lá dentro. A arquitetura de plugins e skills do Claude Code não é nativa no Windows.
 
-## Instalação noutro PC
+## Instalação
 1. Clona este repositório:
    ```bash
    git clone https://github.com/JucimarPatmarlove/meu-cloud-ai-setup.git
