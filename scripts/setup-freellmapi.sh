@@ -1,12 +1,13 @@
-
 #!/bin/bash
 set -e
 
 echo "=== Configuração do FreeLLMAPI para Claude Code ==="
-read -p "Introduz a tua chave unificada do FreeLLMAPI: " API_KEY
+echo "⏭️ A saltar validação do FreeLLMAPI (será configurado no browser)"
 
-npx freellmapi setup-claude \
-  --url http://127.0.0.1:3002 \
-  --api-key "$API_KEY"
+# Instalar o FreeLLMAPI se não existir
+if ! command -v freellmapi &> /dev/null; then
+  echo "📦 A instalar FreeLLMAPI..."
+  npm install -g freellmapi
+fi
 
-echo "✅ FreeLLMAPI configurado."
+echo "✅ FreeLLMAPI pronto. Acede a http://127.0.0.1:3002 para configurar as tuas chaves."

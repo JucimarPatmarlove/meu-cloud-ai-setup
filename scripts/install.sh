@@ -56,14 +56,17 @@ for RC_FILE in ~/.bashrc ~/.zshrc; do
       cat configs/zshrc.append >> "$RC_FILE"
       echo "✅ Variáveis adicionadas ao $RC_FILE"
     fi
+    # Adicionar ~/.local/bin ao PATH se não existir
+    if ! grep -q "PATH=\"$HOME/.local/bin:\"$PATH"" "$RC_FILE"; then
+      echo "export PATH="$HOME/.local/bin:$PATH"" >> "$RC_FILE"
+      echo "✅ PATH para ~/.local/bin adicionado ao $RC_FILE"
+    fi
   fi
 done
 
 # 8. Instalar plugins
 echo "=== A instalar plugins do Claude Code ==="
-bash scripts/setup-plugins.sh || true
-claude plugins install ponytail || true
-claude plugins install superpowers || true
+bash scripts/setup-plugins.sh
 
 # 9. Copiar regras globais
 cp configs/CLAUDE.md ~/.claude/CLAUDE.md || true
