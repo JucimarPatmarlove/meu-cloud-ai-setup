@@ -68,4 +68,11 @@ if [ -d "templates/.claude" ]; then
   echo "✅ Templates senior guardados em ~/.claude-templates"
 fi
 
+echo ""
+echo "⚠️  ATENÇÃO: O FreeLLMAPI foi instalado, mas precisa das suas próprias chaves de API para funcionar."
+echo "1. Aceda a http://127.0.0.1:3002 (painel do FreeLLMAPI)."
+echo "2. Crie uma conta gratuita nos provedores (ex: Google AI Studio, Groq)."
+echo "3. Adicione as suas chaves no painel."
+echo "4. O Claude Code já está apontado para o teu gateway local."
+echo ""
 echo "🎉 Setup concluído! Abre um novo terminal e corre 'claude'."

@@ -20,8 +20,11 @@ Setup reprodutível para o meu ambiente de IA (Claude Code + FreeLLMAPI + RTK + 
    ```bash
    bash scripts/install.sh
    ```
-3. Quando pedir, introduz a tua chave unificada do FreeLLMAPI.
-4. Edita `~/.claude/settings.json` e confirma que a chave está correta.
+3. **Configura as tuas chaves de API**:
+   - Acede a [http://127.0.0.1:3002](http://127.0.0.1:3002) (painel do FreeLLMAPI)
+   - Cria uma conta gratuita nos provedores que pretendes usar (ex: Google AI Studio, Groq)
+   - Adiciona as tuas chaves no painel. O script não pede nem guarda as tuas chaves.
+4. Edita `~/.claude/settings.json` e confirma que o gateway está apontado para o teu local.
 5. Abre um novo terminal e corre:
    ```bash
    claude
@@ -36,9 +39,9 @@ Setup reprodutível para o meu ambiente de IA (Claude Code + FreeLLMAPI + RTK + 
 - CLAUDE.md global: Regras base para todas as sessões + **TDD Workflow** + **Token Economy Mode**.
 
 ## Segurança
-- Nunca versiones chaves ou segredos.
-- O .gitignore exclui ficheiros sensíveis.
-- O template settings.json.template não contém a chave real.
+- **Nunca** versões chaves ou segredos.
+- O `.gitignore` exclui ficheiros sensíveis como `.env`, `*.db`, `*.sqlite` e `credentials.json`.
+- O template `settings.json.template` não contém a chave real.
 
 ## Notas
 - Skills de Cibersegurança (`skills-cyb`) são clonadas automaticamente pelo script mas ficam fora do repositório por questões de tamanho.

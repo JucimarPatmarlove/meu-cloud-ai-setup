@@ -5,6 +5,8 @@
 .env.*
 credentials.json
 *.token
+*.db
+*.sqlite
 
 # Dados locais do Claude Code
 cache/
