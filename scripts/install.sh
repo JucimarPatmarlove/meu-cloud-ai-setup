@@ -1,58 +1,72 @@
 #!/bin/bash
 set -e
 
-echo "🚀 A instalar o Cloud AI Setup (Debian/Ubuntu/Kali/WSL2)..."
+# Impede que o apt faça perguntas interativas (ex: fuso horário do tzdata)
+export DEBIAN_FRONTEND=noninteractive
 
-# 1. Verificar dependências base
-echo "🔎 Verificando dependências..."
-DEPS=(git curl node python3 npm)
-for d in "${DEPS[@]}"; do
-  if ! command -v $d &> /dev/null; then
-    echo "❌ $d não encontrado. Instala antes de continuar."
-    exit 1
-  fi
-done
-echo "✅ Dependências OK"
-
-# 2. Instalar Claude Code CLI
-if ! command -v claude &> /dev/null; then
-  echo "📦 Instalando Claude Code CLI..."
-  npm install -g @anthropic-ai/claude-code
+# Detetar se está a correr como root (Docker) ou utilizador normal (Ubuntu/Kali)
+if [ "$EUID" -eq 0 ]; then
+  SUDO=""
+else
+  SUDO="sudo"
 fi
 
-# 3. Configurar FreeLLMAPI
-bash scripts/setup-freellmapi.sh
+echo "🚀 A instalar o Cloud AI Setup (Debian/Ubuntu/Kali/WSL2)..."
 
-# 4. Instalar RTK
-bash scripts/setup-rtk.sh
+# 1. Instalar dependências base do sistema
+echo "🔎 A atualizar repositórios e instalar dependências base..."
+$SUDO apt-get update -y
+$SUDO apt-get install -y git curl python3 python3-pip python3-venv tzdata
+# Forçar a configuração do fuso horário para evitar bloqueios
+$SUDO ln -fs /usr/share/zoneinfo/Etc/UTC /etc/localtime
+$SUDO dpkg-reconfigure --frontend noninteractive tzdata || true
 
-# 5. Criar ~/.claude e copiar settings template
+# 2. Instalar Node.js (se não existir)
+if ! command -v node &> /dev/null; then
+  echo "📦 A instalar Node.js 20..."
+  curl -fsSL https://deb.nodesource.com/setup_20.x | $SUDO -E bash -
+  $SUDO apt-get install -y nodejs
+fi
+
+# 3. Instalar Claude Code CLI
+if ! command -v claude &> /dev/null; then
+  echo "📦 A instalar Claude Code CLI..."
+  $SUDO npm install -g @anthropic-ai/claude-code
+fi
+
+# 4. Configurar FreeLLMAPI
+echo "🔧 A configurar FreeLLMAPI..."
+bash scripts/setup-freellmapi.sh || echo "⚠️ Aviso: setup-freellmapi.sh falhou ou não existe."
+
+# 5. Instalar RTK
+echo "🔧 A instalar RTK..."
+bash scripts/setup-rtk.sh || echo "⚠️ Aviso: setup-rtk.sh falhou ou não existe."
+
+# 6. Criar ~/.claude e copiar settings template
 mkdir -p ~/.claude
 if [ ! -f ~/.claude/settings.json ]; then
   cp configs/settings.json.template ~/.claude/settings.json
   echo "⚠️  Edita ~/.claude/settings.json e coloca a tua chave real do FreeLLMAPI."
 fi
 
-# 6. Adicionar variáveis ao shell
-if [ -f ~/.zshrc ]; then
-  if ! grep -q "ANTHROPIC_BASE_URL" ~/.zshrc; then
-    cat configs/zshrc.append >> ~/.zshrc
-    echo "✅ Linhas adicionadas ao ~/.zshrc"
+# 7. Adicionar variáveis ao shell (.bashrc e .zshrc)
+for RC_FILE in ~/.bashrc ~/.zshrc; do
+  if [ -f "$RC_FILE" ]; then
+    if ! grep -q "ANTHROPIC_BASE_URL" "$RC_FILE"; then
+      cat configs/zshrc.append >> "$RC_FILE"
+      echo "✅ Variáveis adicionadas ao $RC_FILE"
+    fi
   fi
-else
-  echo "ℹ️  ~/.zshrc não encontrado. Ignorando."
-fi
+done
 
-# 7. Instalar plugins via script interno
-bash scripts/setup-plugins.sh
-
-# 8. Instalar plugins do Claude Code
-echo "=== Instalando plugins do Claude Code ==="
+# 8. Instalar plugins
+echo "=== A instalar plugins do Claude Code ==="
+bash scripts/setup-plugins.sh || true
 claude plugins install ponytail || true
 claude plugins install superpowers || true
 
 # 9. Copiar regras globais
-cp configs/CLAUDE.md ~/.claude/CLAUDE.md
+cp configs/CLAUDE.md ~/.claude/CLAUDE.md || true
 echo "✅ Regras globais copiadas para ~/.claude/CLAUDE.md"
 
 # 10. Clonar skills de cibersegurança (opcional)
@@ -68,6 +82,7 @@ if [ -d "templates/.claude" ]; then
   echo "✅ Templates senior guardados em ~/.claude-templates"
 fi
 
+# 12. Aviso Final de Chaves
 echo ""
 echo "⚠️  ATENÇÃO: O FreeLLMAPI foi instalado, mas precisa das suas próprias chaves de API para funcionar."
 echo "1. Aceda a http://127.0.0.1:3002 (painel do FreeLLMAPI)."
