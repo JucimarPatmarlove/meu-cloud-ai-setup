@@ -23,3 +23,11 @@ session-env/
 sessions/
 transcripts/
 skills-cyb/
+
+# Dependencies
+node_modules/
+
+# Playwright artifacts and session data
+.playwright-mcp/
+playwright-report/
+test-results/
